@@ -1,4 +1,4 @@
-var CACHE='meshghoul-v2';
+var CACHE='meshghoul-v3';
 var FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}));
@@ -8,6 +8,13 @@ self.addEventListener('activate',function(e){
 });
 self.addEventListener('fetch',function(e){
   if(e.request.method!=='GET')return;
+  if(e.request.mode==='navigate'){
+    e.respondWith(fetch(e.request).then(function(r){
+      if(r.ok){var cl=r.clone();caches.open(CACHE).then(function(c){c.put(e.request,cl)})}
+      return r;
+    }).catch(function(){return caches.match(e.request,{ignoreSearch:true}).then(function(h){return h||caches.match('./')})}));
+    return;
+  }
   e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(function(hit){
     return hit||fetch(e.request).then(function(r){
       if(r.ok&&new URL(e.request.url).origin===location.origin){var cl=r.clone();caches.open(CACHE).then(function(c){c.put(e.request,cl)})}
