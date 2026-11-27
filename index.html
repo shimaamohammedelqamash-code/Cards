@@ -11,7 +11,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>مشغول - كروت التعلّم</title>
 <style>
-body{font-family:system-ui,sans-serif;background:#fdf6ec;color:#3d2c29;margin:0;padding:16px;text-align:center}
+body{font-family:system-ui,sans-serif;}
+button{font-family:inherit;}background:#fdf6ec;color:#3d2c29;margin:0;padding:16px;text-align:center}
 h1{color:#e8763a;margin:6px 0 2px;font-size:30px}
 .sub{color:#2e8b8b;font-weight:700;margin:0 0 14px;font-size:17px}
 .sets{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:430px;margin:0 auto}
@@ -117,8 +118,9 @@ function render(){
  d.addEventListener('mousedown',function(e){startX(e.clientX)});
  d.addEventListener('mouseup',function(e){endX(e.clientX)});
 }
+function slugIdx(s){for(var i=0;i<A.length;i++){if(A[i].s===s)return i}return 0}
 function home(){
- app.innerHTML='<div class="sets">'+[['asad','🦁 حيوانات ١'],['baqara','🐄 حيوانات ٢'],['ahmar','🎨 الألوان'],['one','🔢 الأرقام']].map(function(x){return '<a class="set" href="?a='+x[0]+'">'+x[1]+'</a>'}).join('')+'</div>'
+ app.innerHTML='<div class="sets">'+[['asad','🦁 حيوانات ١'],['baqara','🐄 حيوانات ٢'],['ahmar','🎨 الألوان'],['one','🔢 الأرقام']].map(function(x){return '<button class="set" onclick="go(slugIdx(\''+x[0]+'\'))">'+x[1]+'</button>'}).join('')+'</div>'
  +'<div class="hint">اختاري مجموعة وابدئي. كل كارت لوحده في الشاشة، دوسي "اسمعي" عشان تسمعي الاسم بالعربي وبعدين بالإنجليزي.</div>';
 }
 document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(idx+1);if(e.key==='ArrowRight')go(idx-1)});
