@@ -401,7 +401,7 @@ var APP_VERSION = '37';      // this build's own version, bumped with every rele
 })();
 </script>
 <script>(function () {
-  var CACHE = 'fares-v1';
+  var CACHE = 'fares-v2';
   var PH = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="#f0e2d0"/></svg>');
   window.__P_ = window.__P_ || {};
   window.__A_ = window.__A_ || {};
@@ -446,6 +446,23 @@ var APP_VERSION = '37';      // this build's own version, bumped with every rele
     return (m && S2G[m[1]]) || null;
   }
 
+  function cardGroupFromHash() {
+    var m = /^#\/c\/([^\/?]+)/.exec(location.hash);
+    return (m && S2G[m[1]]) || null;
+  }
+
+  // plays the saved clip for a card slug (used by the #/c/<slug> card page)
+  window.__SPK = function (k) {
+    var src = window.__AUD(k);
+    if (!src) return false;
+    try {
+      var a = new Audio(src);
+      a.play();
+      window.__LASTAUD = a;
+      return true;
+    } catch (e) { return false; }
+  };
+
   var bootEl = document.getElementById('boot');
   function pill(t) {
     if (!bootEl) return;
@@ -486,11 +503,15 @@ var APP_VERSION = '37';      // this build's own version, bumped with every rele
   }
 
   var g0 = groupFromHash();
+  var gc = cardGroupFromHash();
   if (g0 && !window.__LOADED[g0]) {
     pill('بنجهز المجموعة…');
     window.__loadSet(g0).then(function () { pill(''); boot(); });
   } else {
     boot();
+    if (gc && !window.__LOADED[gc]) {
+      window.__loadSet(gc).then(function () {}, function () {});
+    }
   }
 })();
 </script>
