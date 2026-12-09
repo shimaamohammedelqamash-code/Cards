@@ -496,6 +496,14 @@ var APP_VERSION = '37';      // this build's own version, bumped with every rele
   }, true);
 
 
+  // لو اللينك اتغيّر جوه التطبيق (كارت في مجموعة تانية) من غير ما الصفحة تتحمل من الأول
+  window.addEventListener('hashchange', function () {
+    var g = cardGroupFromHash() || groupFromHash();
+    if (g && !window.__LOADED[g]) {
+      window.__loadSet(g).then(function () {}, function () {});
+    }
+  });
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').catch(function () {});

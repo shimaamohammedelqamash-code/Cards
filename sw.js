@@ -1,6 +1,6 @@
 /* اتعلم مع فارس - service worker
    غيّر رقم النسخة (CACHE) مع كل تحديث كبير، وبعدها التطبيق بياخد النسخة الجديدة أول ما يتفتح. */
-var CACHE = 'fares-v3';
+var CACHE = 'fares-v4';
 var CORE = ['./', 'index.html', 'app.js', 'data.js', 'thumbs.js', 'manifest.json',
             'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'splash.png'];
 
